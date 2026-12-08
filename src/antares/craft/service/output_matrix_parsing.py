@@ -43,7 +43,7 @@ def parse_headers(content: str, start_col: int) -> MultipleOutputHeaders:
 
 def _parse_output_dataframe(source: Path | StringIO) -> pl.DataFrame:
     try:
-        return pl.read_csv(source, skip_lines=7, separator="\t", has_header=False, null_values="N/A", n_threads=1)
+        return pl.read_csv(source, skip_lines=7, separator="\t", has_header=False, null_values="N/A")
     except ComputeError:
         # Happens if polars wrongly inferred the schema.
         # If so, we specify that it should read the entire file to be sure it doesn't infer a false schema.
@@ -56,7 +56,6 @@ def _parse_output_dataframe(source: Path | StringIO) -> pl.DataFrame:
             has_header=False,
             null_values="N/A",
             infer_schema_length=10000,
-            n_threads=1,
         )
 
 

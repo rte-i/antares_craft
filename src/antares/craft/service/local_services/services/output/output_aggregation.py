@@ -136,7 +136,7 @@ class AggregatorManager:
         output_headers = parse_headers(content, self._output_first_column)
         try:
             polars_df = pl.read_csv(
-                file_path, skip_lines=7, separator="\t", has_header=False, null_values="N/A", n_threads=1
+                file_path, skip_lines=7, separator="\t", has_header=False, null_values="N/A"
             )
         except ComputeError:
             # Happens if polars wrongly inferred the schema. If so, we specify that he shouldn't try.
@@ -149,7 +149,6 @@ class AggregatorManager:
                 has_header=False,
                 null_values="N/A",
                 infer_schema=False,
-                n_threads=1,
             )
 
         df = polars_df[polars_df.columns[self._output_first_column :]].to_pandas().astype(np.float64)

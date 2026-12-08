@@ -143,12 +143,12 @@ def read_timeseries(
 
     if file_path.exists() and file_path.lstat().st_size != 0:
         try:
-            polars_df = pl.read_csv(file_path, n_threads=1, separator="\t", has_header=False)
+            polars_df = pl.read_csv(file_path, separator="\t", has_header=False)
         except ComputeError:
             # Happens for file `conversion.txt` as polars infer the data as int64, but the value is too big.
             # In such cases, we'll read the data as a string and convert it in float64 afterward
             polars_df = pl.read_csv(
-                file_path, n_threads=1, separator="\t", has_header=False, infer_schema=False
+                file_path, separator="\t", has_header=False, infer_schema=False
             ).with_columns(pl.all().cast(pl.Float64))
 
         df = polars_df.to_pandas()
